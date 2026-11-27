@@ -137,20 +137,18 @@ function ProductRow({ row }) {
       </s-table-cell>
       <s-table-cell>{row.unitsSold.toLocaleString("es-ES")}</s-table-cell>
       <s-table-cell>
-        <s-box inlineSize="120px">
-          <s-number-field
-            label={`Unidades simuladas para ${row.title}`}
-            labelAccessibilityVisibility="exclusive"
-            min={0}
-            max={MAX_PREVIEW_UNITS}
-            inputMode="numeric"
-            autocomplete="off"
-            placeholder="—"
-            value={previewInput}
-            onInput={(event) => setPreviewInput(event.currentTarget.value)}
-            onBlur={(event) => savePreviewUnits(event.currentTarget.value)}
-          />
-        </s-box>
+        <s-number-field
+          label={`Unidades simuladas para ${row.title}`}
+          labelAccessibilityVisibility="exclusive"
+          min={0}
+          max={MAX_PREVIEW_UNITS}
+          inputMode="numeric"
+          autocomplete="off"
+          placeholder="—"
+          value={previewInput}
+          onInput={(event) => setPreviewInput(event.currentTarget.value)}
+          onBlur={(event) => savePreviewUnits(event.currentTarget.value)}
+        />
       </s-table-cell>
     </s-table-row>
   );
