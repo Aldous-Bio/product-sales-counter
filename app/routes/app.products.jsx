@@ -137,18 +137,24 @@ function ProductRow({ row }) {
       </s-table-cell>
       <s-table-cell>{row.unitsSold.toLocaleString("es-ES")}</s-table-cell>
       <s-table-cell>
-        <s-number-field
-          label={`Unidades simuladas para ${row.title}`}
-          labelAccessibilityVisibility="exclusive"
-          min={0}
-          max={MAX_PREVIEW_UNITS}
-          inputMode="numeric"
-          autocomplete="off"
-          placeholder="—"
-          value={previewInput}
-          onInput={(event) => setPreviewInput(event.currentTarget.value)}
-          onBlur={(event) => savePreviewUnits(event.currentTarget.value)}
-        />
+        {/* The table hands its spare width to this last column; pin the
+            narrow field to the right edge so that space doesn't show as a gap. */}
+        <s-stack alignItems="end">
+          <s-box inlineSize="120px">
+            <s-number-field
+              label={`Unidades simuladas para ${row.title}`}
+              labelAccessibilityVisibility="exclusive"
+              min={0}
+              max={MAX_PREVIEW_UNITS}
+              inputMode="numeric"
+              autocomplete="off"
+              placeholder="—"
+              value={previewInput}
+              onInput={(event) => setPreviewInput(event.currentTarget.value)}
+              onBlur={(event) => savePreviewUnits(event.currentTarget.value)}
+            />
+          </s-box>
+        </s-stack>
       </s-table-cell>
     </s-table-row>
   );
@@ -196,7 +202,9 @@ export default function Products() {
             <s-table-header listSlot="labeled" format="numeric">
               Vendidas ({shop.windowDays} días)
             </s-table-header>
-            <s-table-header listSlot="labeled">Unidades simuladas</s-table-header>
+            <s-table-header listSlot="labeled" format="numeric">
+              Unidades simuladas
+            </s-table-header>
           </s-table-header-row>
           <s-table-body>
             {filteredRows.map((row) => (
